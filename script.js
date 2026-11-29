@@ -50,6 +50,7 @@ const quizSetup = document.getElementById("quizSetup");
 const quizSetupTitle = document.getElementById("quizSetupTitle");
 const questionCountInput = document.getElementById("questionCountInput");
 const questionCountHint = document.getElementById("questionCountHint");
+const questionCountHint2 = document.getElementById("questionCountHint2");
 const startQuizButton = document.getElementById("startQuizButton");
 const toggleStarButton = document.getElementById("toggleStarButton");
 const flashStarButton = document.getElementById("flashStarButton");
@@ -251,10 +252,17 @@ function startQuiz(mode, questionCount) {
 }
 
 questionCountInput.addEventListener("input", () => {
-    if(Number(questionCountInput.value) >= availableWords.length) {
-        
+    if (Number(questionCountInput.value) >= availableWords.length && !Number(questionCountInput.value) === 810 && !Number(questionCountInput.value) === 114514) {
+        questionCountHint2.hidden = false;
+        questionCountHint2.textContent = "問題数が多すぎます";
+    } else if (Number(questionCountInput.value) === 810) {
+        questionCountHint2.hidden = false;
+        questionCountHint2.textContent = "問題数が多スギィ";
+    } else if (Number(questionCountInput.value) === 114514) {
+        questionCountHint2.hidden = false;
+        questionCountHint2.textContent = "ンアー（≧∇≦）問題数が多すぎます！！";
     } else {
-        
+        questionCountHint2.hidden = true;
     }
 }
 
