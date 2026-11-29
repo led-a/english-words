@@ -1,24 +1,22 @@
 {
-    "words": [
-        {
-            "id": 1,
-            "english": "apple",
-            "japanese": "りんご"
-        },
-        {
-            "id": 2,
-            "english": "beautiful",
-            "japanese": "美しい"
-        },
-        {
-            "id": 3,
-            "english": "library",
-            "japanese": "図書館"
-        },
-        {
-            "id": 4,
-            "english": "important",
-            "japanese": "重要な"
-        }
-    ]
+  "words": [
+    {
+      "id": 1,
+      "english": "apple",
+      "japanese": "りんご",
+      "choices": {
+        "english": ["orange", "apple", "banana", "grape"],
+        "japanese": ["みかん", "りんご", "バナナ", "ぶどう"]
+      }
+    },
+    {
+      "id": 2,
+      "english": "beautiful",
+      "japanese": "美しい",
+      "choices": {
+        "english": ["beautiful", "difficult", "important", "interesting"],
+        "japanese": ["難しい", "重要な", "美しい", "面白い"]
+      }
+    }
+  ]
 }
