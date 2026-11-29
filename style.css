@@ -6,21 +6,21 @@
     --color-text: #263247;
     --color-text-secondary: #697586;
 
-    --color-primary: #4263eb;
-    --color-primary-hover: #3451c7;
-    --color-primary-light: #edf1ff;
-    --color-primary-text: #ffffff;
-
     --color-border: #e1e5ed;
     --color-border-focus: #4263eb;
 
-    --color-success: #16834a;
-    --color-success-background: #e9f8ef;
-    --color-success-border: #9bd8b3;
-
-    --color-error: #c33333;
-    --color-error-background: #fff0ef;
-    --color-error-border: #f0b4b0;
+    --color-primary: #2e5e70;
+    --color-primary-hover: #244b5a;
+    --color-primary-light: #eaf0f2;
+    --color-primary-text: #ffffff;
+    
+    --color-success: #2E9D70;
+    --color-success-background: #eaf6f0;
+    --color-success-border: #a5d9c1;
+    
+    --color-error: #e74c3c;
+    --color-error-background: #fdf0ee;
+    --color-error-border: #f2b5ae;
 
     --color-warning: #936314;
     --color-warning-background: #fff6df;
