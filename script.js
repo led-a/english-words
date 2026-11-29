@@ -207,10 +207,32 @@ document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
         if (words.length === 0) return;
         const mode = button.dataset.mode;
+        const availableWords = getStudyWords();
+        if (availableWords.length === 0) {
+            loadStatus.textContent =
+                "スター🤩をつけた問題がありません。";
+            return;
+        }
         if (mode === "flashcard") {
+            quizSetup.hidden = true;
             startFlashcards();
+            return;
+        }
+        pendingMode = mode;
+        if (availableWords.length >= 10) {
+            quizSetupTitle.textContent =
+                `${modeSettings[mode].title}：出題設定`;
+            questionCountInput.max = availableWords.length;
+            questionCountInput.value = Math.min(
+                10,
+                availableWords.length
+            );
+            questionCountHint.textContent =
+                `出題可能な問題数：${availableWords.length}問`;
+            quizSetup.hidden = false;
         } else {
-            startQuiz(mode);
+            quizSetup.hidden = true;
+            startQuiz(mode, availableWords.length);
         }
     });
 });
