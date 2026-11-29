@@ -272,14 +272,23 @@ startQuizButton.addEventListener("click", () => {
     pendingMode = null;
 });
 
-wordSetSelect.addEventListener("change", () => {
+wordSetSelect.addEventListener("change", async () => {
     currentWordSet = wordSetSelect.value;
     quizSetup.hidden = true;
     pendingMode = null;
-    loadWords();
-    loadStatus.textContent = starOnlyToggle.checked
-        ? `スター🤩付きの出題対象：${count}語`
-        : "すべての単語を出題します。";
+    await loadWords();
+    const availableWords = getStudyWords();
+    updateWordCount();
+    if (starOnlyToggle.checked) {
+        loadStatus.textContent =
+            `スター🤩付きの出題対象：${availableWords.length}語`;
+    } else {
+        loadStatus.textContent =
+            "すべての単語を出題します。";
+    }
+    if (pendingMode && availableWords.length >= 10) {
+        quizSetup.hidden = false;
+    }
 });
 
 starOnlyToggle.addEventListener("change", () => {
