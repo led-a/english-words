@@ -13,7 +13,7 @@
             <div class="section-heading">
                 <p id="wordCount" hidden>単語・熟語を読み込み中...</p>
             </div>
-            <div class="study-options">
+            <div id="wordSetControls" class="study-options">
                 <label class="setting-field" for="wordSetSelect">
                     単語・熟語セット
                     <select id="wordSetSelect">
@@ -25,6 +25,41 @@
                     <input type="checkbox" id="starOnlyToggle">
                     🤩😁🫵🏻 スターをつけた問題だけ出題
                 </label>
+                <button id="openWordListButton" class="primary-button">
+                    📖👀 このセットの単語一覧を見る
+                </button>
+                <section id="wordListPanel" class="word-list-panel" hidden>
+                    <div class="word-list-header">
+                        <h2>単語一覧</h2>
+                        <button id="closeWordListButton" class="back-button">
+                            ← 戻る
+                        </button>
+                    </div>
+                    <p id="wordListCount" class="word-list-count"></p>
+                    <input
+                        type="search"
+                        id="wordSearchInput"
+                        class="word-search-input"
+                        placeholder="英単語・日本語訳を検索"
+                    >
+                    <div class="word-list-filters">
+                        <button
+                            type="button"
+                            class="word-filter-button is-active"
+                            data-word-filter="all"
+                        >
+                            すべて
+                        </button>
+                        <button
+                            type="button"
+                            class="word-filter-button"
+                            data-word-filter="starred"
+                        >
+                            ★ スター付き
+                        </button>
+                    </div>
+                    <div id="wordListItems" class="word-list-items"></div>
+                </section>
             </div>
             <div id="modeButtons" class="mode-grid">
                 <button class="mode-button" data-mode="ja-en">
