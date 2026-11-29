@@ -4,8 +4,8 @@ const WORD_SET_FILES = {
 };
 
 const WORD_SET_LABELS = {
-    words1: "単語セット1",
-    words2: "単語セット2(🐝)"
+    words1: "単語・熟語セット1",
+    words2: "単語・熟語セット2(🐝)"
 };
 
 const STAR_STORAGE_KEY = "englishAppStarredWords";
@@ -300,7 +300,7 @@ wordSetSelect.addEventListener("change", async () => {
             `スター🤩付きの出題対象：${availableWords.length}語`;
     } else {
         loadStatus.textContent =
-            "すべての単語を出題します。";
+            "すべての単語・熟語を出題します。";
     }
     if (pendingMode && availableWords.length >= 10) {
         quizSetup.hidden = false;
@@ -312,7 +312,7 @@ starOnlyToggle.addEventListener("change", () => {
 
     loadStatus.textContent = starOnlyToggle.checked
         ? `スター🤩付きの出題対象：${count}語`
-        : "すべての単語を出題します。";
+        : "すべての単語・熟語を出題します。";
 });
 
 function showQuestion() {
@@ -486,7 +486,7 @@ function startFlashcards() {
     const availableWords = getStudyWords();
     if (availableWords.length === 0) {
         loadStatus.textContent =
-            "スター🤩をつけた単語がありません。";
+            "スター🤩をつけた単語・熟語がありません。";
         return;
     }
     flashWords = shuffle(availableWords);
@@ -541,7 +541,7 @@ document.getElementById("backToMenu").addEventListener("click", () => {
             `スター🤩付きの出題対象：${availableWords.length}語`;
     } else {
         loadStatus.textContent =
-            "すべての単語を出題します。";
+            "すべての単語・熟語を出題します。";
     }
 });
 
@@ -554,7 +554,7 @@ document.getElementById("flashBackToMenu").addEventListener("click", () => {
             `スター🤩付きの出題対象：${availableWords.length}語`;
     } else {
         loadStatus.textContent =
-            "すべての単語を出題します。";
+            "すべての単語・熟語を出題します。";
     }
 });
 
