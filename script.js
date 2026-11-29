@@ -1,4 +1,19 @@
-const DATA_URL = "./words.json";
+const WORD_SET_FILES = {
+    words1: "./words1.json",
+    words2: "./words2.json"
+};
+
+const WORD_SET_LABELS = {
+    words1: "単語セット1",
+    words2: "単語セット2"
+};
+
+const STAR_STORAGE_KEY = "englishAppStarredWords";
+
+let currentWordSet = "words1";
+let starredWords = new Set();
+let pendingMode = null;
+let currentQuizWord = null;
 
 let words = [];
 let currentMode = null;
