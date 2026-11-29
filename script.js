@@ -324,30 +324,28 @@ function showQuestion() {
 
 function createChoices(targetWord, settings) {
     const answerKey = settings.answerKey;
-    const correctAnswer = targetWord[answerKey];
-    const normalizedCorrect = normalizeAnswer(correctAnswer);
+    const correctAnswer = targetWord[answerKey].trim();
+    const options = targetWord.choices?.[answerKey];
 
-    const answerPool = [
-        ...new Set(
-            words
-                .map(word => word[answerKey].trim())
-                .filter(answer => normalizeAnswer(answer) !== normalizedCorrect)
-        )
-    ];
-
-    const incorrectAnswers = shuffle(answerPool).slice(0, 3);
-
-    if (incorrectAnswers.length !== 3) {
+    if (
+        !Array.isArray(options) ||
+        options.length !== 4 ||
+        options.some(option => typeof option !== "string") ||
+        new Set(options.map(normalizeAnswer)).size !== 4 ||
+        !options.some(option => normalizeAnswer(option) === normalizeAnswer(correctAnswer))
+    ) {
+        console.error(
+            `4択データが不正です: ${targetWord.english}`,
+            options
+        );
         const warning = document.createElement("p");
         warning.className = "choice-warning";
-        warning.textContent = "4択を作成できません。異なる単語を4語以上登録してください。";
+        warning.textContent = "4択データに問題があります。";
         choices.appendChild(warning);
         feedback.textContent = "この問題はスキップできます。";
         nextButton.hidden = false;
         return;
     }
-
-    const options = shuffle([correctAnswer, ...incorrectAnswers]);
 
     options.forEach(answer => {
         const button = document.createElement("button");
@@ -355,7 +353,11 @@ function createChoices(targetWord, settings) {
         button.className = "choice-button";
         button.textContent = answer;
         button.dataset.answer = answer;
-        button.addEventListener("click", () => checkChoice(answer, correctAnswer));
+
+        button.addEventListener("click", () => {
+            checkChoice(answer, correctAnswer);
+        });
+
         choices.appendChild(button);
     });
 }
