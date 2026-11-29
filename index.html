@@ -49,6 +49,20 @@
                     <span class="mode-description">カードをめくって覚え🤩</span>
                 </button>
             </div>
+            <div id="quizSetup" class="quiz-setup" hidden>
+                <h3 id="quizSetupTitle">出題設定</h3>
+                <label for="questionCountInput">問題数</label>
+                <input
+                    type="number"
+                    id="questionCountInput"
+                    min="1"
+                    value="10"
+                >
+                <p id="questionCountHint"></p>
+                <button id="startQuizButton" class="primary-button">
+                    この問題数で開始
+                </button>
+            </div>
             <p id="loadStatus" class="status-message" role="status" hidden></p>
         </section>
 
