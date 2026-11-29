@@ -316,6 +316,7 @@ starOnlyToggle.addEventListener("change", () => {
 });
 
 function showQuestion() {
+    hideSpellingAlternatives();
     if (currentIndex >= sessionWords.length) {
         finishQuiz();
         return;
@@ -464,6 +465,7 @@ spellingForm.addEventListener("submit", event => {
             `不正解。正解例は「${acceptedAnswerTexts.join("」または「")}」です。`;
         feedback.classList.add("feedback-wrong");
     }
+    showSpellingAlternatives(word, matchedAnswer ?? "");
 
     spellingInput.disabled = true;
     spellingForm.querySelector("button").disabled = true;
@@ -592,6 +594,60 @@ function hideSpellingHint() {
 
     hintElement.textContent = "";
     hintElement.hidden = true;
+}
+
+function showSpellingAlternatives(word, matchedAnswer = "") {
+    const element = document.getElementById("spellingAlternatives");
+    if (!element) return;
+    const mainAnswer = normalizeAnswer(word.english);
+    const alternatives = getAcceptedSpellingAnswers(word)
+        .filter(answer => normalizeAnswer(answer) !== mainAnswer);
+    if (alternatives.length === 0) {
+        element.textContent = "";
+        element.hidden = true;
+        return;
+    }
+    const matchedAlternative = alternatives.find(
+        answer => normalizeAnswer(answer) === normalizeAnswer(matchedAnswer)
+    );
+    if (matchedAlternative) {
+        const otherAlternatives = alternatives.filter(
+            answer => normalizeAnswer(answer) !== normalizeAnswer(matchedAlternative)
+        );
+        element.textContent =
+            `「${matchedAlternative}」も別解として正解！` +
+            (otherAlternatives.length
+                ? `  ほかの別解：${otherAlternatives.join(" / ")}`
+                : "");
+    } else {
+        element.textContent = `別解：${alternatives.join(" / ")}`;
+    }
+    element.hidden = false;
+}
+
+function hideSpellingAlternatives() {
+    const element = document.getElementById("spellingAlternatives");
+    if (!element) return;
+    element.textContent = "";
+    element.hidden = true;
+}
+
+function getAcceptedSpellingAnswers(word) {
+    const answers = [
+        word.english,
+        ...(Array.isArray(word.spellingAnswers)
+            ? word.spellingAnswers
+            : [])
+    ];
+    const uniqueAnswers = new Map();
+    for (const answer of answers) {
+        if (typeof answer !== "string") continue;
+        const normalized = normalizeAnswer(answer);
+        if (normalized && !uniqueAnswers.has(normalized)) {
+            uniqueAnswers.set(normalized, answer.trim());
+        }
+    }
+    return [...uniqueAnswers.values()];
 }
 
 loadStarredWords();
