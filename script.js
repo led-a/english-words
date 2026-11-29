@@ -554,15 +554,12 @@ spellingForm.addEventListener("submit", event => {
             : [])
     ];
     
-    const acceptedAnswers = [
-        ...new Set(acceptedAnswerTexts.map(normalizeAnswer))
-    ];
-    
     const userAnswer = normalizeAnswer(spellingInput.value);
-    
+    const matchedAnswer = acceptedAnswerTexts.find(
+        answer => normalizeAnswer(answer) === userAnswer
+    );
     answered = true;
-    
-    if (acceptedAnswers.includes(userAnswer)) {
+    if (matchedAnswer !== undefined) {
         score++;
         feedback.textContent = "正解！";
         feedback.classList.add("feedback-correct");
