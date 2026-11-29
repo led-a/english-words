@@ -88,6 +88,11 @@
                 <form id="spellingForm" class="spelling-form" hidden>
                     <label for="spellingInput">英語を入力してください</label>
                     <input type="text" id="spellingInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英語を入力" required>
+                        <div id="spellingAlternatives"
+                             class="spelling-alternatives"
+                             hidden
+                             aria-live="polite">
+                        </div>
                     <button type="submit" class="primary-button">回答する</button>
                 </form>
                 <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
