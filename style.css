@@ -426,10 +426,113 @@ button:focus-visible {
     }
 }
 
-#wordCount[hidden]{
-    display: none!important;
+.study-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
 }
 
-#loadStatus[hidden]{
-    display: none!important;
+.setting-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.setting-field select {
+    min-height: 42px;
+    padding: 8px 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text);
+}
+
+.star-only-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.quiz-setup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.quiz-setup h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.quiz-setup label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#questionCountInput {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text);
+}
+
+#questionCountHint {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.star-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    margin-bottom: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.star-button:hover {
+    border-color: var(--color-primary);
+}
+
+.star-button.is-starred {
+    background: var(--color-warning-background);
+    border-color: var(--color-warning);
+    color: var(--color-warning);
+}
+
+@media (max-width: 480px) {
+    .study-options {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    
+    .setting-field select {
+        width: 100%;
+    }
 }
