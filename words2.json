@@ -1,1 +1,24 @@
-
+{
+    "words": [
+        {
+            "id": 1,
+            "english": "school",
+            "japanese": "学校"
+        },
+        {
+            "id": 2,
+            "english": "friend",
+            "japanese": "友達"
+        },
+        {
+            "id": 3,
+            "english": "study",
+            "japanese": "勉強する"
+        },
+        {
+            "id": 4,
+            "english": "question",
+            "japanese": "質問"
+        }
+    ]
+}
