@@ -217,7 +217,6 @@ document.querySelectorAll("[data-mode]").forEach(button => {
         if (availableWords.length >= 10) {
             quizSetupTitle.textContent =
                 `${modeSettings[mode].title}：出題設定`;
-            questionCountInput.max = availableWords.length;
             questionCountInput.value = Math.min(
                 10,
                 availableWords.length
@@ -251,9 +250,20 @@ function startQuiz(mode, questionCount) {
     showQuestion();
 }
 
+questionCountInput.addEventListener("input", () => {
+    if(Number(questionCountInput.value) >= availableWords.length) {
+        
+    } else {
+        
+    }
+}
+
 startQuizButton.addEventListener("click", () => {
     const availableWords = getStudyWords();
-    const count = Number(questionCountInput.value);
+    const count = Number(questionCountInput.value) >= availableWords.length
+        ? availableWords.length
+        : Number(questionCountInput.value);
+        
 
     if (
         !Number.isInteger(count) ||
