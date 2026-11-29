@@ -14,7 +14,19 @@
                 <h2>モードを選択</h2>
                 <p id="wordCount" hidden>単語を読み込み中...</p>
             </div>
-
+            <div class="study-options">
+                <label class="setting-field" for="wordSetSelect">
+                    単語セット
+                    <select id="wordSetSelect">
+                        <option value="words1">単語セット1</option>
+                        <option value="words2">単語セット2</option>
+                    </select>
+                </label>
+                <label class="star-only-option">
+                    <input type="checkbox" id="starOnlyToggle">
+                    🤩😁🫵🏻 スターをつけた問題だけ出題
+                </label>
+            </div>
             <div id="modeButtons" class="mode-grid">
                 <button class="mode-button" data-mode="ja-en">
                     <span class="mode-number">01</span>
