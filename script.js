@@ -359,7 +359,7 @@ function createChoices(targetWord, settings) {
         return;
     }
 
-    options.forEach(answer => {
+    shuffle(options).forEach(answer => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice-button";
