@@ -440,17 +440,28 @@ spellingForm.addEventListener("submit", event => {
     if (answered) return;
 
     const word = sessionWords[currentIndex];
-    const correctAnswer = normalizeAnswer(word.english);
+    const acceptedAnswerTexts = [
+        word.english,
+        ...(Array.isArray(word.spellingAnswers)
+            ? word.spellingAnswers
+            : [])
+    ];
+    
+    const acceptedAnswers = [
+        ...new Set(acceptedAnswerTexts.map(normalizeAnswer))
+    ];
+    
     const userAnswer = normalizeAnswer(spellingInput.value);
-
+    
     answered = true;
-
-    if (userAnswer === correctAnswer) {
+    
+    if (acceptedAnswers.includes(userAnswer)) {
         score++;
         feedback.textContent = "正解！";
         feedback.classList.add("feedback-correct");
     } else {
-        feedback.textContent = `不正解。正解は「${word.english}」です。`;
+        feedback.textContent =
+            `不正解。正解例は「${acceptedAnswerTexts.join("」または「")}」です。`;
         feedback.classList.add("feedback-wrong");
     }
 
