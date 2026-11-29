@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f4f6fa">
-    <title>英単語学習アプリ</title>
+    <title>ドゥらパパパ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
         <section id="homeScreen" class="screen">
             <div class="section-heading">
                 <h2>学習方法を選択</h2>
-                <p id="wordCount">単語を読み込み中...</p>
+                <p id="wordCount" hidden>単語を読み込み中...</p>
             </div>
 
             <div id="modeButtons" class="mode-grid">
@@ -37,11 +37,11 @@
                 </button>
                 <button class="mode-button" data-mode="flashcard">
                     <span class="mode-number">04</span>
-                    <span class="mode-name">単語帳</span>
-                    <span class="mode-description">カードをめくって学習</span>
+                    <span class="mode-name">単語カード</span>
+                    <span class="mode-description">カードをめくって覚え🤩</span>
                 </button>
             </div>
-            <p id="loadStatus" class="status-message" role="status"></p>
+            <p id="loadStatus" class="status-message" role="status" hidden></p>
         </section>
 
         <section id="quizScreen" class="screen" hidden>
