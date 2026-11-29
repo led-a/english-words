@@ -5,7 +5,7 @@ const WORD_SET_FILES = {
 
 const WORD_SET_LABELS = {
     words1: "単語セット1",
-    words2: "単語セット2"
+    words2: "単語セット2(🐝)"
 };
 
 const STAR_STORAGE_KEY = "englishAppStarredWords";
