@@ -141,6 +141,102 @@ function updateWordCount() {
         `${WORD_SET_LABELS[currentWordSet]}：${words.length}語 / ★ ${starCount}語`;
 }
 
+function openWordList() {
+    wordSetControls.hidden = true;
+    document.getElementById("modeButtons").hidden = true;
+    quizSetup.hidden = true;
+
+    wordListPanel.hidden = false;
+
+    wordSearchInput.value = "";
+    currentWordFilter = "all";
+
+    document.querySelectorAll("[data-word-filter]").forEach(button => {
+        button.classList.toggle(
+            "is-active",
+            button.dataset.wordFilter === "all"
+        );
+    });
+
+    renderWordList();
+}
+
+function closeWordList() {
+    wordListPanel.hidden = true;
+    wordSetControls.hidden = false;
+    document.getElementById("modeButtons").hidden = false;
+
+    renderWordList();
+}
+
+function renderWordList() {
+    wordListItems.replaceChildren();
+
+    const searchText = normalizeAnswer(wordSearchInput.value);
+
+    let filteredWords = [...words];
+
+    if (currentWordFilter === "starred") {
+        filteredWords = filteredWords.filter(isStarred);
+    }
+
+    if (searchText) {
+        filteredWords = filteredWords.filter(word =>
+            normalizeAnswer(word.english).includes(searchText) ||
+            normalizeAnswer(word.japanese).includes(searchText) ||
+            String(word.id ?? "").includes(searchText)
+        );
+    }
+
+    const starCount = words.filter(isStarred).length;
+
+    wordListCount.textContent =
+        `${filteredWords.length}語を表示中 / 全${words.length}語 / ★ ${starCount}語`;
+
+    if (filteredWords.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "word-list-empty";
+        emptyMessage.textContent = "該当する単語がありません。";
+        wordListItems.appendChild(emptyMessage);
+        return;
+    }
+
+    filteredWords.forEach(word => {
+        const item = document.createElement("article");
+        item.className = "word-list-item";
+
+        const information = document.createElement("div");
+        information.className = "word-list-information";
+
+        const number = document.createElement("span");
+        number.className = "word-list-number";
+        number.textContent = `No.${word.id ?? "-"}`;
+
+        const english = document.createElement("strong");
+        english.className = "word-list-english";
+        english.textContent = word.english;
+
+        const japanese = document.createElement("span");
+        japanese.className = "word-list-japanese";
+        japanese.textContent = word.japanese;
+
+        information.append(number, english, japanese);
+
+        const starButton = document.createElement("button");
+        starButton.type = "button";
+        starButton.className = "word-list-star";
+        renderStarButton(starButton, word);
+
+        starButton.addEventListener("click", () => {
+            toggleStar(word, starButton);
+            renderWordList();
+        });
+
+        item.append(information, starButton);
+        wordListItems.appendChild(item);
+    });
+}
+
 function renderStarButton(button, word) {
     const starred = isStarred(word);
 
@@ -659,6 +755,27 @@ function getAcceptedSpellingAnswers(word) {
     }
     return [...uniqueAnswers.values()];
 }
+
+openWordListButton.addEventListener("click", openWordList);
+
+closeWordListButton.addEventListener("click", closeWordList);
+
+wordSearchInput.addEventListener("input", renderWordList);
+
+document.querySelectorAll("[data-word-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+        currentWordFilter = button.dataset.wordFilter;
+
+        document.querySelectorAll("[data-word-filter]").forEach(filterButton => {
+            filterButton.classList.toggle(
+                "is-active",
+                filterButton === button
+            );
+        });
+
+        renderWordList();
+    });
+});
 
 loadStarredWords();
 showScreen("home");
