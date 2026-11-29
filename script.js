@@ -44,6 +44,15 @@ const flashCardLabel = document.getElementById("flashCardLabel");
 const flashCardText = document.getElementById("flashCardText");
 const flashCardHint = document.getElementById("flashCardHint");
 const flashProgress = document.getElementById("flashProgress");
+const wordSetSelect = document.getElementById("wordSetSelect");
+const starOnlyToggle = document.getElementById("starOnlyToggle");
+const quizSetup = document.getElementById("quizSetup");
+const quizSetupTitle = document.getElementById("quizSetupTitle");
+const questionCountInput = document.getElementById("questionCountInput");
+const questionCountHint = document.getElementById("questionCountHint");
+const startQuizButton = document.getElementById("startQuizButton");
+const toggleStarButton = document.getElementById("toggleStarButton");
+const flashStarButton = document.getElementById("flashStarButton");
 
 const modeSettings = {
     "ja-en": {
