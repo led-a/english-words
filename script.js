@@ -237,17 +237,60 @@ document.querySelectorAll("[data-mode]").forEach(button => {
     });
 });
 
-function startQuiz(mode) {
+function startQuiz(mode, questionCount) {
+    const availableWords = getStudyWords();
+    if (availableWords.length === 0) return;
+    const count = Math.min(
+        Math.max(1, Number(questionCount) || availableWords.length),
+        availableWords.length
+    );
     currentMode = mode;
-    sessionWords = shuffle(words);
+    sessionWords = shuffle(availableWords).slice(0, count);
     currentIndex = 0;
     score = 0;
     answered = false;
     finished = false;
     modeTitle.textContent = modeSettings[mode].title;
+    toggleStarButton.hidden = false;
     showScreen("quiz");
     showQuestion();
 }
+
+startQuizButton.addEventListener("click", () => {
+    const availableWords = getStudyWords();
+    const count = Number(questionCountInput.value);
+
+    if (
+        !Number.isInteger(count) ||
+        count < 1 ||
+        count > availableWords.length
+    ) {
+        questionCountHint.textContent =
+            `1〜${availableWords.length}の整数を入力してください。`;
+        return;
+    }
+
+    if (pendingMode === null) return;
+
+    quizSetup.hidden = true;
+    startQuiz(pendingMode, count);
+    pendingMode = null;
+});
+
+wordSetSelect.addEventListener("change", () => {
+    currentWordSet = wordSetSelect.value;
+    quizSetup.hidden = true;
+    pendingMode = null;
+    loadWords();
+});
+
+starOnlyToggle.addEventListener("change", () => {
+    const count = getStudyWords().length;
+
+    loadStatus.textContent = starOnlyToggle.checked
+        ? `スター🤩付きの出題対象：${count}語`
+        : "すべての単語を出題します。";
+});
 
 function showQuestion() {
     if (currentIndex >= sessionWords.length) {
@@ -256,6 +299,9 @@ function showQuestion() {
     }
 
     const word = sessionWords[currentIndex];
+    currentQuizWord = word;
+    toggleStarButton.hidden = false;
+    renderStarButton(toggleStarButton, word);
     const settings = modeSettings[currentMode];
 
     answered = false;
@@ -318,6 +364,18 @@ function createChoices(targetWord, settings) {
         choices.appendChild(button);
     });
 }
+
+toggleStarButton.addEventListener("click", () => {
+    if (currentQuizWord) {
+        toggleStar(currentQuizWord, toggleStarButton);
+    }
+});
+
+flashStarButton.addEventListener("click", () => {
+    if (flashWords.length > 0) {
+        toggleStar(flashWords[flashIndex], flashStarButton);
+    }
+});
 
 function checkChoice(selected, correctAnswer) {
     if (answered) return;
@@ -393,10 +451,17 @@ function finishQuiz() {
     feedback.className = "feedback feedback-correct";
     nextButton.textContent = "メニューに戻る";
     nextButton.hidden = false;
+    toggleStarButton.hidden = true;
 }
 
 function startFlashcards() {
-    flashWords = shuffle(words);
+    const availableWords = getStudyWords();
+    if (availableWords.length === 0) {
+        loadStatus.textContent =
+            "スター🤩をつけた単語がありません。";
+        return;
+    }
+    flashWords = shuffle(availableWords);
     flashIndex = 0;
     flashRevealed = false;
     showScreen("flash");
@@ -405,6 +470,7 @@ function startFlashcards() {
 
 function showFlashcard() {
     const word = flashWords[flashIndex];
+    renderStarButton(flashStarButton, word);
     flashRevealed = false;
     flashCardLabel.textContent = "英語";
     flashCardText.textContent = word.english;
@@ -446,5 +512,6 @@ document.getElementById("flashBackToMenu").addEventListener("click", () => {
     showScreen("home");
 });
 
+loadStarredWords();
 showScreen("home");
 loadWords();
