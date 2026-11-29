@@ -277,6 +277,9 @@ wordSetSelect.addEventListener("change", () => {
     quizSetup.hidden = true;
     pendingMode = null;
     loadWords();
+    loadStatus.textContent = starOnlyToggle.checked
+        ? `スター🤩付きの出題対象：${count}語`
+        : "すべての単語を出題します。";
 });
 
 starOnlyToggle.addEventListener("change", () => {
