@@ -1,5 +1,15 @@
 const DATA_URL = "./words.json";
+
 let words = [];
+let currentMode = null;
+let sessionWords = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let finished = false;
+let flashWords = [];
+let flashIndex = 0;
+let flashRevealed = false;
 
 const homeScreen = document.getElementById("homeScreen");
 const quizScreen = document.getElementById("quizScreen");
@@ -20,15 +30,23 @@ const flashCardText = document.getElementById("flashCardText");
 const flashCardHint = document.getElementById("flashCardHint");
 const flashProgress = document.getElementById("flashProgress");
 
-let currentMode = null;
-let sessionWords = [];
-let currentIndex = 0;
-let score = 0;
-let answered = false;
-let finished = false;
-let flashWords = [];
-let flashIndex = 0;
-let flashRevealed = false;
+const modeSettings = {
+    "ja-en": {
+        title: "日本語 → 英語",
+        questionKey: "japanese",
+        answerKey: "english"
+    },
+    "en-ja": {
+        title: "英語 → 日本語",
+        questionKey: "english",
+        answerKey: "japanese"
+    },
+    "spelling": {
+        title: "スペル入力",
+        questionKey: "japanese",
+        answerKey: "english"
+    }
+};
 
 function shuffle(array) {
     const result = [...array];
@@ -38,59 +56,54 @@ function shuffle(array) {
     }
     return result;
 }
+
+function normalizeAnswer(value) {
+    return String(value).trim().toLocaleLowerCase();
+}
+
 function showScreen(screenName) {
     homeScreen.hidden = screenName !== "home";
     quizScreen.hidden = screenName !== "quiz";
     flashScreen.hidden = screenName !== "flash";
 }
+
 async function loadWords() {
     try {
         const response = await fetch(DATA_URL);
         if (!response.ok) {
             throw new Error("JSONファイルを読み込めませんでした。");
         }
+
         const data = await response.json();
         if (!Array.isArray(data.words)) {
-            throw new Error("words 配列が見つかりません。");
+            throw new Error("words配列が見つかりません。");
         }
-        words = data.words.filter(word => {
-            return (
-                typeof word.english === "string" &&
-                word.english.trim() !== "" &&
-                typeof word.japanese === "string" &&
-                word.japanese.trim() !== ""
-            );
-        });
+
+        words = data.words.filter(word =>
+            typeof word.english === "string" &&
+            word.english.trim() !== "" &&
+            typeof word.japanese === "string" &&
+            word.japanese.trim() !== ""
+        );
+
         if (words.length === 0) {
-            throw new Error("登録されている単語がありません。");
+            throw new Error("単語が登録されていません。");
         }
-        wordCount.textContent =
-            `登録単語数：${words.length}語`;
-        loadStatus.textContent = "単語データを読み込みました。";
+
+        wordCount.textContent = `登録単語数：${words.length}語`;
+
+        loadStatus.textContent = words.length < 4
+            ? "4択問題には、異なる単語が最低4語必要です。"
+            : "単語データを読み込みました。";
+
     } catch (error) {
         console.error(error);
-        loadStatus.textContent =
-            "単語データの読み込みに失敗しました。words.jsonを確認してください。";
+        words = [];
         wordCount.textContent = "読み込みエラー";
+        loadStatus.textContent = "words.jsonを読み込めませんでした。ファイルの配置を確認してください。";
     }
 }
-const modeSettings = {
-    "ja-en": {
-        title: "日本語 → 英語（4択）",
-        getQuestion: word => word.japanese,
-        getAnswer: word => word.english
-    },
-    "en-ja": {
-        title: "英語 → 日本語（4択）",
-        getQuestion: word => word.english,
-        getAnswer: word => word.japanese
-    },
-    "spelling": {
-        title: "日本語 → 英語（スペル入力）",
-        getQuestion: word => word.japanese,
-        getAnswer: word => word.english
-    }
-};
+
 document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
         if (words.length === 0) return;
@@ -102,6 +115,7 @@ document.querySelectorAll("[data-mode]").forEach(button => {
         }
     });
 });
+
 function startQuiz(mode) {
     currentMode = mode;
     sessionWords = shuffle(words);
@@ -113,20 +127,25 @@ function startQuiz(mode) {
     showScreen("quiz");
     showQuestion();
 }
+
 function showQuestion() {
     if (currentIndex >= sessionWords.length) {
         finishQuiz();
         return;
     }
+
     const word = sessionWords[currentIndex];
     const settings = modeSettings[currentMode];
+
     answered = false;
-    questionNumber.textContent =
-        `${currentIndex + 1} / ${sessionWords.length} 問目`;
-    questionText.textContent = settings.getQuestion(word);
+    questionNumber.textContent = `${currentIndex + 1} / ${sessionWords.length} 問目`;
+    questionText.textContent = word[settings.questionKey];
     feedback.textContent = "";
+    feedback.className = "feedback";
     nextButton.hidden = true;
+    nextButton.textContent = "次の問題";
     choices.replaceChildren();
+
     if (currentMode === "spelling") {
         choices.hidden = true;
         spellingForm.hidden = false;
@@ -140,82 +159,100 @@ function showQuestion() {
         createChoices(word, settings);
     }
 }
+
 function createChoices(targetWord, settings) {
-    const correctAnswer = settings.getAnswer(targetWord);
-    const otherWords = words.filter(word => {
-        return word.id !== targetWord.id;
-    });
-    const incorrectAnswers = shuffle(otherWords)
-        .map(word => settings.getAnswer(word))
-        .filter(answer => answer !== correctAnswer)
-        .filter((answer, index, array) => {
-            return array.indexOf(answer) === index;
-        })
-        .slice(0, 3);
-    const options = shuffle([
-        correctAnswer,
-        ...incorrectAnswers
-    ]);
+    const answerKey = settings.answerKey;
+    const correctAnswer = targetWord[answerKey];
+    const normalizedCorrect = normalizeAnswer(correctAnswer);
+
+    const answerPool = [
+        ...new Set(
+            words
+                .map(word => word[answerKey].trim())
+                .filter(answer => normalizeAnswer(answer) !== normalizedCorrect)
+        )
+    ];
+
+    const incorrectAnswers = shuffle(answerPool).slice(0, 3);
+
+    if (incorrectAnswers.length !== 3) {
+        const warning = document.createElement("p");
+        warning.className = "choice-warning";
+        warning.textContent = "4択を作成できません。異なる単語を4語以上登録してください。";
+        choices.appendChild(warning);
+        feedback.textContent = "この問題はスキップできます。";
+        nextButton.hidden = false;
+        return;
+    }
+
+    const options = shuffle([correctAnswer, ...incorrectAnswers]);
+
     options.forEach(answer => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice-button";
         button.textContent = answer;
         button.dataset.answer = answer;
-        button.addEventListener("click", () => {
-            checkChoice(answer, correctAnswer);
-        });
+        button.addEventListener("click", () => checkChoice(answer, correctAnswer));
         choices.appendChild(button);
     });
 }
+
 function checkChoice(selected, correctAnswer) {
     if (answered) return;
     answered = true;
-    const isCorrect = selected === correctAnswer;
+
+    const isCorrect = normalizeAnswer(selected) === normalizeAnswer(correctAnswer);
+
     if (isCorrect) {
         score++;
+        feedback.textContent = "正解！";
+        feedback.classList.add("feedback-correct");
+    } else {
+        feedback.textContent = `不正解。正解は「${correctAnswer}」です。`;
+        feedback.classList.add("feedback-wrong");
     }
+
     choices.querySelectorAll("button").forEach(button => {
         button.disabled = true;
-        if (button.dataset.answer === correctAnswer) {
+
+        const isAnswer = normalizeAnswer(button.dataset.answer) === normalizeAnswer(correctAnswer);
+        const isSelected = normalizeAnswer(button.dataset.answer) === normalizeAnswer(selected);
+
+        if (isAnswer) {
             button.classList.add("is-correct");
-        }
-        if (
-            button.dataset.answer === selected &&
-            !isCorrect
-        ) {
+        } else if (isSelected) {
             button.classList.add("is-wrong");
         }
     });
-    if (isCorrect) {
-        feedback.textContent = "正解！";
-    } else {
-        feedback.textContent =
-            `不正解。正解は「${correctAnswer}」です。`;
-    }
+
     nextButton.hidden = false;
 }
+
 spellingForm.addEventListener("submit", event => {
     event.preventDefault();
     if (answered) return;
+
     const word = sessionWords[currentIndex];
-    const correctAnswer = word.english.trim().toLowerCase();
-    const userAnswer = spellingInput.value
-        .trim()
-        .toLowerCase();
+    const correctAnswer = normalizeAnswer(word.english);
+    const userAnswer = normalizeAnswer(spellingInput.value);
+
     answered = true;
-    const isCorrect = userAnswer === correctAnswer;
-    if (isCorrect) {
+
+    if (userAnswer === correctAnswer) {
         score++;
         feedback.textContent = "正解！";
+        feedback.classList.add("feedback-correct");
     } else {
-        feedback.textContent =
-            `不正解。正解は「${word.english}」です。`;
+        feedback.textContent = `不正解。正解は「${word.english}」です。`;
+        feedback.classList.add("feedback-wrong");
     }
+
     spellingInput.disabled = true;
     spellingForm.querySelector("button").disabled = true;
     nextButton.hidden = false;
 });
+
 nextButton.addEventListener("click", () => {
     if (finished) {
         showScreen("home");
@@ -224,18 +261,19 @@ nextButton.addEventListener("click", () => {
     currentIndex++;
     showQuestion();
 });
+
 function finishQuiz() {
     finished = true;
     choices.hidden = true;
     spellingForm.hidden = true;
     questionNumber.textContent = "学習終了";
-    questionText.textContent =
-        `${sessionWords.length}問中 ${score}問正解！`;
-    feedback.textContent =
-        "おつかれさまでした！";
+    questionText.textContent = `${sessionWords.length}問中 ${score}問正解！`;
+    feedback.textContent = `正答率：${Math.round(score / sessionWords.length * 100)}%`;
+    feedback.className = "feedback feedback-correct";
     nextButton.textContent = "メニューに戻る";
     nextButton.hidden = false;
 }
+
 function startFlashcards() {
     flashWords = shuffle(words);
     flashIndex = 0;
@@ -243,36 +281,34 @@ function startFlashcards() {
     showScreen("flash");
     showFlashcard();
 }
+
 function showFlashcard() {
     const word = flashWords[flashIndex];
     flashRevealed = false;
     flashCardLabel.textContent = "英語";
     flashCardText.textContent = word.english;
-    flashCardHint.textContent =
-        "タップして日本語を表示";
+    flashCardHint.textContent = "タップして日本語を表示";
     flashCard.setAttribute("aria-pressed", "false");
-    flashProgress.textContent =
-        `${flashIndex + 1} / ${flashWords.length} 枚目`;
+    flashProgress.textContent = `${flashIndex + 1} / ${flashWords.length} 枚目`;
 }
+
 flashCard.addEventListener("click", () => {
     const word = flashWords[flashIndex];
     flashRevealed = !flashRevealed;
+
     if (flashRevealed) {
         flashCardLabel.textContent = "日本語";
         flashCardText.textContent = word.japanese;
-        flashCardHint.textContent =
-            "タップして英語に戻す";
+        flashCardHint.textContent = "タップして英語に戻す";
     } else {
         flashCardLabel.textContent = "英語";
         flashCardText.textContent = word.english;
-        flashCardHint.textContent =
-            "タップして日本語を表示";
+        flashCardHint.textContent = "タップして日本語を表示";
     }
-    flashCard.setAttribute(
-        "aria-pressed",
-        String(flashRevealed)
-    );
+
+    flashCard.setAttribute("aria-pressed", String(flashRevealed));
 });
+
 document.getElementById("flashNext").addEventListener("click", () => {
     flashIndex++;
     if (flashIndex >= flashWords.length) {
@@ -280,13 +316,14 @@ document.getElementById("flashNext").addEventListener("click", () => {
     }
     showFlashcard();
 });
-document.getElementById("backToMenu").addEventListener(
-    "click",
-    () => showScreen("home")
-);
-document.getElementById("flashBackToMenu").addEventListener(
-    "click",
-    () => showScreen("home")
-);
+
+document.getElementById("backToMenu").addEventListener("click", () => {
+    showScreen("home");
+});
+
+document.getElementById("flashBackToMenu").addEventListener("click", () => {
+    showScreen("home");
+});
+
 showScreen("home");
 loadWords();
