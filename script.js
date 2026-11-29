@@ -342,10 +342,12 @@ function showQuestion() {
         spellingInput.value = "";
         spellingInput.disabled = false;
         spellingForm.querySelector("button").disabled = false;
+        showSpellingHint(word);
         spellingInput.focus();
     } else {
         spellingForm.hidden = true;
         choices.hidden = false;
+        hideSpellingHint();
         createChoices(word, settings);
     }
 }
@@ -468,6 +470,7 @@ nextButton.addEventListener("click", () => {
 
 function finishQuiz() {
     finished = true;
+    hideSpellingHint();
     choices.hidden = true;
     spellingForm.hidden = true;
     questionNumber.textContent = "学習終了";
