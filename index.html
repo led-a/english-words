@@ -75,6 +75,14 @@
                     <p class="question-label">QUESTION</p>
                     <h3 id="questionText"></h3>
                 </div>
+                <button
+                    id="toggleStarButton"
+                    class="star-button"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    ☆ スターをつける
+                </button>
                 <div id="choices" class="choices-grid"></div>
                 <form id="spellingForm" class="spelling-form" hidden>
                     <label for="spellingInput">英単語を入力してください</label>
@@ -95,6 +103,14 @@
                     <span id="flashCardLabel" class="flash-label">英語</span>
                     <strong id="flashCardText" class="flash-word"></strong>
                     <span id="flashCardHint" class="flash-hint">タップして日本語を表示</span>
+                </button>
+                <button
+                    id="flashStarButton"
+                    class="star-button"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    ☆ スターをつける
                 </button>
                 <button id="flashNext" class="primary-button">次のカード</button>
             </div>
