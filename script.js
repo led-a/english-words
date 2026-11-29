@@ -515,10 +515,28 @@ document.getElementById("flashNext").addEventListener("click", () => {
 
 document.getElementById("backToMenu").addEventListener("click", () => {
     showScreen("home");
+    const availableWords = getStudyWords();
+    updateWordCount();
+    if (starOnlyToggle.checked) {
+        loadStatus.textContent =
+            `スター🤩付きの出題対象：${availableWords.length}語`;
+    } else {
+        loadStatus.textContent =
+            "すべての単語を出題します。";
+    }
 });
 
 document.getElementById("flashBackToMenu").addEventListener("click", () => {
     showScreen("home");
+    const availableWords = getStudyWords();
+    updateWordCount();
+    if (starOnlyToggle.checked) {
+        loadStatus.textContent =
+            `スター🤩付きの出題対象：${availableWords.length}語`;
+    } else {
+        loadStatus.textContent =
+            "すべての単語を出題します。";
+    }
 });
 
 loadStarredWords();
