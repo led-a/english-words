@@ -495,10 +495,15 @@ button:focus-visible {
     color: var(--color-text);
 }
 
-#questionCountHint,
-#questionCountHint2 {
+#questionCountHint {
     margin: 0;
     color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+#questionCountHint2 {
+    margin: 0;
+    color: var(--color-error);
     font-size: 13px;
 }
 
