@@ -555,6 +555,31 @@ document.getElementById("flashBackToMenu").addEventListener("click", () => {
     }
 });
 
+function showSpellingHint(word) {
+    const hintElement = document.getElementById("spellingHint");
+
+    if (!hintElement) return;
+
+    const hint = word?.spellingHint;
+
+    if (typeof hint === "string" && hint.trim() !== "") {
+        hintElement.textContent = `補足：${hint}`;
+        hintElement.hidden = false;
+    } else {
+        hintElement.textContent = "";
+        hintElement.hidden = true;
+    }
+}
+
+function hideSpellingHint() {
+    const hintElement = document.getElementById("spellingHint");
+
+    if (!hintElement) return;
+
+    hintElement.textContent = "";
+    hintElement.hidden = true;
+}
+
 loadStarredWords();
 showScreen("home");
 loadWords();
