@@ -164,12 +164,15 @@ function showScreen(screenName) {
 
 async function loadWords() {
     try {
-        const response = await fetch(DATA_URL);
+        const fileName = WORD_SET_FILES[currentWordSet];
+        const response = await fetch(fileName);
+
         if (!response.ok) {
             throw new Error("JSONファイルを読み込めませんでした。");
         }
 
         const data = await response.json();
+
         if (!Array.isArray(data.words)) {
             throw new Error("words配列が見つかりません。");
         }
@@ -185,17 +188,18 @@ async function loadWords() {
             throw new Error("単語が登録されていません。");
         }
 
-        wordCount.textContent = `登録単語数：${words.length}語`;
+        updateWordCount();
 
-        loadStatus.textContent = words.length < 4
-            ? "4択問題には、異なる単語が最低4語必要です。"
-            : "単語データを読み込みました。";
+        loadStatus.textContent =
+            `${WORD_SET_LABELS[currentWordSet]}を読み込みました。`;
 
     } catch (error) {
         console.error(error);
+
         words = [];
         wordCount.textContent = "読み込みエラー";
-        loadStatus.textContent = "words.jsonを読み込めませんでした。ファイルの配置を確認してください。";
+        loadStatus.textContent =
+            `${WORD_SET_FILES[currentWordSet]}を読み込めませんでした。`;
     }
 }
 
