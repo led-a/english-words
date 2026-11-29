@@ -1,1 +1,68 @@
-
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ドゥらパパパ！！！</title>
+</head>
+<body>
+    <header>
+        <h1>英単語学習アプリ</h1>
+    </header>
+    <main>
+        <section id="homeScreen">
+            <h2>学習方法を選択</h2>
+            <p id="wordCount">単語を読み込み中...</p>
+            <div id="modeButtons">
+                <button data-mode="ja-en">
+                    日本語 → 英語（4択）
+                </button>
+                <button data-mode="en-ja">
+                    英語 → 日本語（4択）
+                </button>
+                <button data-mode="spelling">
+                    日本語 → 英語（スペル入力）
+                </button>
+                <button data-mode="flashcard">
+                    単語帳
+                </button>
+            </div>
+            <p id="loadStatus" role="status"></p>
+        </section>
+        <section id="quizScreen" hidden>
+            <button id="backToMenu">メニューに戻る</button>
+            <h2 id="modeTitle"></h2>
+            <p id="questionNumber"></p>
+            <h3 id="questionText"></h3>
+            <div id="choices"></div>
+            <form id="spellingForm" hidden>
+                <label for="spellingInput">
+                    英単語を入力してください
+                </label>
+                <input
+                    type="text"
+                    id="spellingInput"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                >
+                <button type="submit">回答する</button>
+            </form>
+            <p id="feedback" role="status" aria-live="polite"></p>
+            <button id="nextButton" hidden>次の問題</button>
+        </section>
+        <section id="flashScreen" hidden>
+            <button id="flashBackToMenu">メニューに戻る</button>
+            <h2>単語帳</h2>
+            <p id="flashProgress"></p>
+            <button id="flashCard" type="button" aria-pressed="false">
+                <span id="flashCardLabel">英語</span>
+                <strong id="flashCardText"></strong>
+                <span id="flashCardHint">タップして日本語を表示</span>
+            </button>
+            <button id="flashNext">次のカード</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
