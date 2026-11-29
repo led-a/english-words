@@ -425,3 +425,11 @@ button:focus-visible {
         padding: 24px 14px;
     }
 }
+
+#wordCount[hidden]{
+    display: none!important;
+}
+
+#loadStatus[hidden]{
+    display: none!important;
+}
