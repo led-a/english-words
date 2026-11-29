@@ -9,6 +9,16 @@
       "id": 2,
       "english": "beautiful",
       "japanese": "美しい"
+    },
+    {
+      "id": 3,
+      "english": "library",
+      "japanese": "図書館"
+    },
+    {
+      "id": 4,
+      "english": "important",
+      "japanese": "重要な"
     }
   ]
 }
