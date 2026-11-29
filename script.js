@@ -190,16 +190,11 @@ async function loadWords() {
 
         updateWordCount();
 
-        loadStatus.textContent =
-            `${WORD_SET_LABELS[currentWordSet]}を読み込みました。`;
-
     } catch (error) {
         console.error(error);
 
         words = [];
         wordCount.textContent = "読み込みエラー";
-        loadStatus.textContent =
-            `${WORD_SET_FILES[currentWordSet]}を読み込めませんでした。`;
     }
 }
 
