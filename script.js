@@ -81,6 +81,77 @@ function shuffle(array) {
     return result;
 }
 
+function loadStarredWords() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(STAR_STORAGE_KEY) || "[]"
+        );
+
+        starredWords = new Set(
+            Array.isArray(saved) ? saved : []
+        );
+    } catch (error) {
+        starredWords = new Set();
+    }
+}
+
+function saveStarredWords() {
+    try {
+        localStorage.setItem(
+            STAR_STORAGE_KEY,
+            JSON.stringify([...starredWords])
+        );
+    } catch (error) {
+        console.error("スターを保存できませんでした。", error);
+    }
+}
+
+function getWordStarId(word) {
+    const identity = word.id !== undefined && word.id !== null
+        ? `id:${word.id}`
+        : `text:${normalizeAnswer(word.english)}|${word.japanese.trim()}`;
+    return `${currentWordSet}:${identity}`;
+}
+
+function isStarred(word) {
+    return starredWords.has(getWordStarId(word));
+}
+
+function getStudyWords() {
+    if (!starOnlyToggle.checked) {
+        return words;
+    }
+    return words.filter(isStarred);
+}
+
+function updateWordCount() {
+    const starCount = words.filter(isStarred).length;
+    wordCount.textContent =
+        `${WORD_SET_LABELS[currentWordSet]}：${words.length}語 / ★ ${starCount}語`;
+}
+
+function renderStarButton(button, word) {
+    const starred = isStarred(word);
+
+    button.textContent = starred
+        ? "🤩👍 スター済み"
+        : "☆ スターをつける";
+    button.setAttribute("aria-pressed", String(starred));
+    button.classList.toggle("is-starred", starred);
+}
+
+function toggleStar(word, button) {
+    const id = getWordStarId(word);
+    if (starredWords.has(id)) {
+        starredWords.delete(id);
+    } else {
+        starredWords.add(id);
+    }
+    saveStarredWords();
+    renderStarButton(button, word);
+    updateWordCount();
+}
+
 function normalizeAnswer(value) {
     return String(value).trim().toLocaleLowerCase();
 }
