@@ -543,3 +543,17 @@ button:focus-visible {
         width: 100%;
     }
 }
+
+.spelling-alternatives {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(57, 117, 140, 0.10);
+    color: #39758c;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.spelling-alternatives[hidden] {
+    display: none;
+}
