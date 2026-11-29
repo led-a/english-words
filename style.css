@@ -360,7 +360,7 @@ button:disabled {
 
 .flash-label {
     margin-bottom: 20px;
-    color: var(--color-primary);
+    color: var(--color-text);
     font-size: 14px;
     font-weight: 700;
 }
