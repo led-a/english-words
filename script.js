@@ -55,6 +55,16 @@ const startQuizButton = document.getElementById("startQuizButton");
 const toggleStarButton = document.getElementById("toggleStarButton");
 const flashStarButton = document.getElementById("flashStarButton");
 
+const wordSetControls = document.getElementById("wordSetControls");
+const openWordListButton = document.getElementById("openWordListButton");
+const closeWordListButton = document.getElementById("closeWordListButton");
+const wordListPanel = document.getElementById("wordListPanel");
+const wordListCount = document.getElementById("wordListCount");
+const wordSearchInput = document.getElementById("wordSearchInput");
+const wordListItems = document.getElementById("wordListItems");
+
+let currentWordFilter = "all";
+
 const modeSettings = {
     "ja-en": {
         title: "日本語 → 英語",
