@@ -1,1 +1,427 @@
+:root {
+    --color-background: #f4f6fa;
+    --color-surface: #ffffff;
+    --color-surface-secondary: #f8f9fc;
 
+    --color-text: #263247;
+    --color-text-secondary: #697586;
+
+    --color-primary: #4263eb;
+    --color-primary-hover: #3451c7;
+    --color-primary-light: #edf1ff;
+    --color-primary-text: #ffffff;
+
+    --color-border: #e1e5ed;
+    --color-border-focus: #4263eb;
+
+    --color-success: #16834a;
+    --color-success-background: #e9f8ef;
+    --color-success-border: #9bd8b3;
+
+    --color-error: #c33333;
+    --color-error-background: #fff0ef;
+    --color-error-border: #f0b4b0;
+
+    --color-warning: #936314;
+    --color-warning-background: #fff6df;
+
+    --color-disabled-background: #eef0f4;
+    --color-disabled-text: #9aa1ad;
+
+    --color-focus-ring: #a8baff;
+    --color-shadow: rgba(30, 45, 80, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.app-header {
+    padding: 20px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.app-container {
+    width: min(100% - 32px, 760px);
+    margin: 40px auto;
+}
+
+.screen {
+    width: 100%;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.section-heading p {
+    margin: 8px 0 0;
+    color: var(--color-text-secondary);
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mode-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 145px;
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.mode-button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+}
+
+.mode-number {
+    margin-bottom: 12px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mode-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.mode-description {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.status-message {
+    margin-top: 20px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.back-button {
+    margin-bottom: 24px;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.back-button:hover {
+    color: var(--color-primary);
+}
+
+.quiz-container {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.quiz-title {
+    margin: 0 0 12px;
+    font-size: 23px;
+}
+
+.question-progress {
+    margin: 0 0 20px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.question-card {
+    padding: 28px 20px;
+    margin-bottom: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px var(--color-shadow);
+    text-align: center;
+}
+
+.question-label {
+    margin: 0 0 12px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.question-card h3 {
+    margin: 0;
+    font-size: clamp(25px, 5vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+.choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.choice-button {
+    min-height: 70px;
+    padding: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.choice-button:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.choice-button:disabled {
+    opacity: 1;
+}
+
+.choice-button.is-correct {
+    background: var(--color-success-background);
+    border-color: var(--color-success-border);
+    color: var(--color-success);
+}
+
+.choice-button.is-wrong {
+    background: var(--color-error-background);
+    border-color: var(--color-error-border);
+    color: var(--color-error);
+}
+
+.choice-warning {
+    grid-column: 1 / -1;
+    padding: 14px;
+    background: var(--color-warning-background);
+    border-radius: 10px;
+    color: var(--color-warning);
+    font-size: 14px;
+}
+
+.spelling-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spelling-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.spelling-form input {
+    width: 100%;
+    padding: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    color: var(--color-text);
+    font-size: 18px;
+    outline: none;
+}
+
+.spelling-form input:focus {
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.spelling-form input:disabled {
+    background: var(--color-disabled-background);
+    color: var(--color-disabled-text);
+}
+
+.primary-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 10px;
+    color: var(--color-primary-text);
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.primary-button:disabled {
+    background: var(--color-disabled-background);
+    color: var(--color-disabled-text);
+}
+
+.next-button {
+    margin-top: 20px;
+}
+
+.feedback {
+    min-height: 28px;
+    margin: 18px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.feedback-correct {
+    color: var(--color-success);
+}
+
+.feedback-wrong {
+    color: var(--color-error);
+}
+
+.flash-container {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.flash-container h2 {
+    margin: 0 0 15px;
+    font-size: 23px;
+}
+
+.flash-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 260px;
+    padding: 30px;
+    margin-bottom: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px var(--color-shadow);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.flash-card:hover {
+    border-color: var(--color-primary);
+}
+
+.flash-label {
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.flash-word {
+    font-size: clamp(30px, 6vw, 44px);
+    overflow-wrap: anywhere;
+}
+
+.flash-hint {
+    margin-top: 24px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        width: calc(100% - 28px);
+        margin: 25px auto;
+    }
+
+    .app-header {
+        padding: 16px;
+    }
+
+    .app-header h1 {
+        font-size: 19px;
+    }
+
+    .mode-grid {
+        gap: 10px;
+    }
+
+    .mode-button {
+        min-height: 135px;
+        padding: 15px 12px;
+    }
+
+    .mode-name {
+        font-size: 15px;
+    }
+
+    .mode-description {
+        font-size: 12px;
+    }
+
+    .choices-grid {
+        gap: 9px;
+    }
+
+    .choice-button {
+        min-height: 65px;
+        padding: 10px 6px;
+        font-size: 15px;
+    }
+
+    .question-card {
+        padding: 24px 14px;
+    }
+}
