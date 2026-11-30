@@ -702,3 +702,8 @@ button:focus-visible {
 #openWordListButton {
     margin-bottom: 10px;
 }
+
+.verb-form-cell {
+    gap: 8px;
+    margin-bottom: 8px;
+}
