@@ -690,3 +690,7 @@ button:focus-visible {
     color: var(--color-text-secondary);
     text-align: center;
 }
+
+#openWordListButton {
+    margin: 10px;
+}
