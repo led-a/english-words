@@ -791,7 +791,7 @@ flashCard.addEventListener("click", () => {
         flashCardLabel.textContent = "日本語";
         flashCardText.textContent = word.japanese;
         flashCardHint.textContent = "タップして英語に戻す";
-        const details = createStudyDetailsContent(word);
+        const details = createStudyDetailsContent(word, "japanese");
         flashCardDetails.replaceChildren();
         if (details) {
             flashCardDetails.appendChild(details);
@@ -803,8 +803,14 @@ flashCard.addEventListener("click", () => {
         flashCardLabel.textContent = "英語";
         flashCardText.textContent = word.english;
         flashCardHint.textContent = "タップして日本語を表示";
+        const details = createStudyDetailsContent(word, "english");
         flashCardDetails.replaceChildren();
-        flashCardDetails.hidden = true;
+        if (details) {
+            flashCardDetails.appendChild(details);
+            flashCardDetails.hidden = false;
+        } else {
+            flashCardDetails.hidden = true;
+        }
     }
     flashCard.setAttribute("aria-pressed", String(flashRevealed));
 });
