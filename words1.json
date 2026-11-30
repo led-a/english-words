@@ -110,7 +110,7 @@
     {"id":108,"english":"shore","japanese":"岸","choices":{"english":["shore","control","cricket","outstretched hands"],"japanese":["岸","支配する、統制する","コオロギ","差し伸べられた両手"]}},
     {"id":109,"english":"tie","japanese":"（ロープなどを）結ぶ","choices":{"english":["tie","figure out","come true","arrest"],"japanese":["（ロープなどを）結ぶ","見つけ出す・解決する","夢が実現する","逮捕する"]}},
     {"id":110,"english":"damage","japanese":"損なう、損傷する","choices":{"english":["damage","honor","stare at","concentrate on"],"japanese":["損なう、損傷する","敬意を表する","じっと見る","〜に集中する"]}},
-    {"id":111,"english":"hold on to...","japanese":"〜につかまる、〜をしっかり持つ","choices":{"english":["hold on to...","bring","stare at","honor"],"japanese":["〜につかまる、〜をしっかり持つ","持ってくる","じっと見る","敬意を表する"]}},
+    {"id":111,"english":"hold on to...","japanese":"〜につかまる、〜をしっかり持つ","choices":{"english":["hold on to...","bring","stare at","honor"],"japanese":["〜につかまる、〜をしっかり持つ","持ってくる","じっと見る","敬意を表する"]}"spellingAnswers":["hold on to"]}},
     {"id":112,"english":"cave","japanese":"洞穴","choices":{"english":["cave","red bows","ancestor","grin"],"japanese":["洞穴","赤い蝶結び","先祖","（歯を見せて）にっこり笑う"]}},
     {"id":113,"english":"suggest","japanese":"提案する","choices":{"english":["suggest","engrave","surround","come true"],"japanese":["提案する","（文字やデザインを）刻む、彫り込む","取り囲む","夢が実現する"]}},
     {"id":114,"english":"honor","japanese":"敬意を表する","choices":{"english":["honor","launch","sting","bring"],"japanese":["敬意を表する","（ロケット等）打ち上げる、始める","刺す","持ってくる"]}},
