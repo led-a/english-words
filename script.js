@@ -779,8 +779,14 @@ function showFlashcard() {
     flashCardText.textContent = word.english;
     flashCardHint.textContent = "タップして日本語を表示";
     flashCard.setAttribute("aria-pressed", "false");
+    const details = createStudyDetailsContent(word, "english");
     flashCardDetails.replaceChildren();
-    flashCardDetails.hidden = true;
+    if (details) {
+        flashCardDetails.appendChild(details);
+        flashCardDetails.hidden = false;
+    } else {
+        flashCardDetails.hidden = true;
+    }
     flashProgress.textContent = `${flashIndex + 1} / ${flashWords.length} 枚目`;
 }
 
