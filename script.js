@@ -308,45 +308,47 @@ function createVerbFormsSection(word) {
     return section;
 }
 
-function createExamplesSection(word) {
+function createExamplesSection(word, language = "both") {
     if (!Array.isArray(word.examples)) return null;
-    const examples = word.examples.filter(example =>
-        example && typeof example.english === "string" && example.english.trim()
-    );
-    if (!examples.length) return null;
     const section = document.createElement("section");
     section.className = "study-detail-section";
     const heading = document.createElement("h4");
     heading.textContent = "例文";
     section.appendChild(heading);
-    examples.forEach(example => {
+    let count = 0;
+    word.examples.forEach(example => {
+        if (!example || typeof example !== "object") return;
         const item = document.createElement("div");
         item.className = "example-item";
-        const english = document.createElement("p");
-        english.className = "example-english";
-        english.textContent = example.english;
-        item.appendChild(english);
-        if (typeof example.japanese === "string" && example.japanese.trim()) {
+        if ((language === "both" || language === "english") && typeof example.english === "string" && example.english.trim()) {
+            const english = document.createElement("p");
+            english.className = "example-english";
+            english.textContent = example.english;
+            item.appendChild(english);
+        }
+        if ((language === "both" || language === "japanese") && typeof example.japanese === "string" && example.japanese.trim()) {
             const japanese = document.createElement("p");
             japanese.className = "example-japanese";
             japanese.textContent = example.japanese;
             item.appendChild(japanese);
         }
-        section.appendChild(item);
+        if (item.childElementCount > 0) {
+            section.appendChild(item);
+            count++;
+        }
     });
-    return section;
+    return count > 0 ? section : null;
 }
 
-function createStudyDetailsContent(word) {
+function createStudyDetailsContent(word, exampleLanguage = "both") {
     const content = document.createElement("div");
     content.className = "study-details-content";
     const verbSection = createVerbFormsSection(word);
-    const examplesSection = createExamplesSection(word);
+    const examplesSection = createExamplesSection(word, exampleLanguage);
     if (verbSection) content.appendChild(verbSection);
     if (examplesSection) content.appendChild(examplesSection);
     return content.childElementCount ? content : null;
 }
-
 function showScreen(screenName) {
     homeScreen.hidden = screenName !== "home";
     quizScreen.hidden = screenName !== "quiz";
