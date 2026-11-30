@@ -161,7 +161,7 @@
     {"id":159,"english":"run after","japanese":"追いかける、追い回す","choices":{"english":["run after","hang","bow","bite"],"japanese":["追いかける、追い回す","吊るす","お辞儀する","かむ、かみつく"]}},
     {"id":160,"english":"parrot","japanese":"オウム","choices":{"english":["parrot","prayer","thunderbolt","vet"],"japanese":["オウム","祈り","雷、稲妻","獣医"]}},
     {"id":161,"english":"owl","japanese":"フクロウ","choices":{"english":["owl","beneath","thunderbolt","civil rights"],"japanese":["フクロウ","〜の下に、〜の下部に","雷、稲妻","公民権"]}},
-    {"id":162,"english":"mouse","japanese":"ネズミ（単数）","choices":{"english":["mouse","leukemia","devil","give a shot"],"japanese":["ネズミ（単数）","白血病","悪魔","注射する"]},"spellingHint":"パソコンでカーソルを動かす機器の英語名と同じ。"},
+    {"id":162,"english":"mouse","japanese":"ネズミ（単数）","choices":{"english":["mouse","leukemia","devil","give a shot"],"japanese":["ネズミ（単数）","白血病","悪魔","注射する"]}},
     {"id":163,"english":"squirrel","japanese":"リス","choices":{"english":["squirrel","civil rights","get in the way","crocodile"],"japanese":["リス","公民権","じゃまになる","ワニ（の総称）"]}},
     {"id":164,"english":"hedgehog","japanese":"ハリネズミ","choices":{"english":["hedgehog","base","cradle","red bows"],"japanese":["ハリネズミ","土台・底部・基礎","揺りかご","赤い蝶結び"]}},
     {"id":165,"english":"pigeon","japanese":"ハト","choices":{"english":["pigeon","control","vet","strength"],"japanese":["ハト","支配する、統制する","獣医","強さ"]}},
