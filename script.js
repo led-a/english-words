@@ -8,6 +8,13 @@ const WORD_SET_LABELS = {
     words2: "単語・熟語セット2(🐝)"
 };
 
+const VERB_FORM_KEYS = ["base", "past", "pastParticiple"];
+const VERB_FORM_LABELS = {
+    base: "原形",
+    past: "過去形",
+    pastParticiple: "過去分詞"
+}
+
 const STAR_STORAGE_KEY = "englishAppStarredWords";
 
 let currentWordSet = "words1";
