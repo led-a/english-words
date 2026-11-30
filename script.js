@@ -10,7 +10,7 @@ const WORD_SET_LABELS = {
 
 const VERB_FORM_KEYS = ["base", "past", "pastParticiple"];
 const VERB_FORM_LABELS = {
-    base: "原形",
+    base: "原形:",
     past: "過去形:",
     pastParticiple: "過去分詞:"
 }
