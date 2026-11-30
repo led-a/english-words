@@ -62,6 +62,11 @@ const startQuizButton = document.getElementById("startQuizButton");
 const toggleStarButton = document.getElementById("toggleStarButton");
 const flashStarButton = document.getElementById("flashStarButton");
 
+const flashCardDetails = document.getElementById("flashCardDetails");
+const verbFormQuiz = document.getElementById("verbFormQuiz");
+const verbFormInputs = document.getElementById("verbFormInputs");
+const checkVerbFormsButton = document.getElementById("checkVerbFormsButton");
+
 const wordSetControls = document.getElementById("wordSetControls");
 const openWordListButton = document.getElementById("openWordListButton");
 const closeWordListButton = document.getElementById("closeWordListButton");
@@ -87,6 +92,9 @@ const modeSettings = {
         title: "スペル入力",
         questionKey: "japanese",
         answerKey: "english"
+    },
+    "verb-forms": {
+        title: "動詞の変化"
     }
 };
 
@@ -180,15 +188,9 @@ function closeWordList() {
 
 function renderWordList() {
     wordListItems.replaceChildren();
-
     const searchText = normalizeAnswer(wordSearchInput.value);
-
     let filteredWords = [...words];
-
-    if (currentWordFilter === "starred") {
-        filteredWords = filteredWords.filter(isStarred);
-    }
-
+    if (currentWordFilter === "starred") filteredWords = filteredWords.filter(isStarred);
     if (searchText) {
         filteredWords = filteredWords.filter(word =>
             normalizeAnswer(word.english).includes(searchText) ||
@@ -196,52 +198,48 @@ function renderWordList() {
             String(word.id ?? "").includes(searchText)
         );
     }
-
-    const starCount = words.filter(isStarred).length;
-
-    wordListCount.textContent =
-        `${filteredWords.length}語を表示中 / 全${words.length}語 / ★ ${starCount}語`;
-
-    if (filteredWords.length === 0) {
+    wordListCount.textContent = `${filteredWords.length}語を表示中 / 全${words.length}語 / ★ ${words.filter(isStarred).length}語`;
+    if (!filteredWords.length) {
         const emptyMessage = document.createElement("p");
         emptyMessage.className = "word-list-empty";
         emptyMessage.textContent = "該当する単語がありません。";
         wordListItems.appendChild(emptyMessage);
         return;
     }
-
     filteredWords.forEach(word => {
         const item = document.createElement("article");
         item.className = "word-list-item";
-
         const information = document.createElement("div");
         information.className = "word-list-information";
-
         const number = document.createElement("span");
         number.className = "word-list-number";
         number.textContent = `No.${word.id ?? "-"}`;
-
         const english = document.createElement("strong");
         english.className = "word-list-english";
         english.textContent = word.english;
-
         const japanese = document.createElement("span");
         japanese.className = "word-list-japanese";
         japanese.textContent = word.japanese;
-
         information.append(number, english, japanese);
-
+        item.appendChild(information);
+        const detailsContent = createStudyDetailsContent(word);
+        if (detailsContent) {
+            const details = document.createElement("details");
+            details.className = "word-list-details";
+            const summary = document.createElement("summary");
+            summary.textContent = "例文・動詞の変化を見る";
+            details.append(summary, detailsContent);
+            item.appendChild(details);
+        }
         const starButton = document.createElement("button");
         starButton.type = "button";
         starButton.className = "word-list-star";
         renderStarButton(starButton, word);
-
         starButton.addEventListener("click", () => {
             toggleStar(word, starButton);
             renderWordList();
         });
-
-        item.append(information, starButton);
+        item.appendChild(starButton);
         wordListItems.appendChild(item);
     });
 }
@@ -270,6 +268,83 @@ function toggleStar(word, button) {
 
 function normalizeAnswer(value) {
     return String(value).trim().toLocaleLowerCase();
+}
+
+function hasCompleteVerbForms(word) {
+    return VERB_FORM_KEYS.every(key =>
+        typeof word.verbForms?.[key] === "string" &&
+        word.verbForms[key].trim() !== ""
+    );
+}
+
+function getAvailableWordsForMode(mode) {
+    const availableWords = getStudyWords();
+    return mode === "verb-forms"
+        ? availableWords.filter(hasCompleteVerbForms)
+        : availableWords;
+}
+
+function createVerbFormsSection(word) {
+    if (!hasCompleteVerbForms(word)) return null;
+    const section = document.createElement("section");
+    section.className = "study-detail-section";
+    const heading = document.createElement("h4");
+    heading.textContent = "動詞の変化";
+    const grid = document.createElement("div");
+    grid.className = "verb-form-display";
+    VERB_FORM_KEYS.forEach(key => {
+        const item = document.createElement("div");
+        item.className = "verb-form-display-item";
+        const label = document.createElement("span");
+        label.className = "verb-form-display-label";
+        label.textContent = VERB_FORM_LABELS[key];
+        const value = document.createElement("strong");
+        value.className = "verb-form-display-value";
+        value.textContent = word.verbForms[key];
+        item.append(label, value);
+        grid.appendChild(item);
+    });
+    section.append(heading, grid);
+    return section;
+}
+
+function createExamplesSection(word) {
+    if (!Array.isArray(word.examples)) return null;
+    const examples = word.examples.filter(example =>
+        example && typeof example.english === "string" && example.english.trim()
+    );
+    if (!examples.length) return null;
+    const section = document.createElement("section");
+    section.className = "study-detail-section";
+    const heading = document.createElement("h4");
+    heading.textContent = "例文";
+    section.appendChild(heading);
+    examples.forEach(example => {
+        const item = document.createElement("div");
+        item.className = "example-item";
+        const english = document.createElement("p");
+        english.className = "example-english";
+        english.textContent = example.english;
+        item.appendChild(english);
+        if (typeof example.japanese === "string" && example.japanese.trim()) {
+            const japanese = document.createElement("p");
+            japanese.className = "example-japanese";
+            japanese.textContent = example.japanese;
+            item.appendChild(japanese);
+        }
+        section.appendChild(item);
+    });
+    return section;
+}
+
+function createStudyDetailsContent(word) {
+    const content = document.createElement("div");
+    content.className = "study-details-content";
+    const verbSection = createVerbFormsSection(word);
+    const examplesSection = createExamplesSection(word);
+    if (verbSection) content.appendChild(verbSection);
+    if (examplesSection) content.appendChild(examplesSection);
+    return content.childElementCount ? content : null;
 }
 
 function showScreen(screenName) {
@@ -316,12 +391,13 @@ async function loadWords() {
 
 document.querySelectorAll("[data-mode]").forEach(button => {
     button.addEventListener("click", () => {
-        if (words.length === 0) return;
+        if (!words.length) return;
         const mode = button.dataset.mode;
-        const availableWords = getStudyWords();
-        if (availableWords.length === 0) {
-            loadStatus.textContent =
-                "スター🤩をつけた問題がありません。";
+        const availableWords = getAvailableWordsForMode(mode);
+        if (!availableWords.length) {
+            loadStatus.textContent = mode === "verb-forms"
+                ? "活用形が3つとも入力された単語がありません。JSONに登録してください。"
+                : "スター🤩をつけた問題がありません。";
             return;
         }
         if (mode === "flashcard") {
@@ -331,14 +407,10 @@ document.querySelectorAll("[data-mode]").forEach(button => {
         }
         pendingMode = mode;
         if (availableWords.length >= 10) {
-            quizSetupTitle.textContent =
-                `${modeSettings[mode].title}：出題設定`;
-            questionCountInput.value = Math.min(
-                10,
-                availableWords.length
-            );
-            questionCountHint.textContent =
-                `出題可能な問題数：${availableWords.length}問`;
+            quizSetupTitle.textContent = `${modeSettings[mode].title}：出題設定`;
+            questionCountInput.value = Math.min(10, availableWords.length);
+            questionCountHint.textContent = `出題可能な問題数：${availableWords.length}問`;
+            questionCountHint2.hidden = true;
             quizSetup.hidden = false;
         } else {
             quizSetup.hidden = true;
@@ -348,8 +420,8 @@ document.querySelectorAll("[data-mode]").forEach(button => {
 });
 
 function startQuiz(mode, questionCount) {
-    const availableWords = getStudyWords();
-    if (availableWords.length === 0) return;
+    const availableWords = getAvailableWordsForMode(mode);
+    if (!availableWords.length) return;
     const count = Math.min(
         Math.max(1, Number(questionCount) || availableWords.length),
         availableWords.length
@@ -367,7 +439,7 @@ function startQuiz(mode, questionCount) {
 }
 
 questionCountInput.addEventListener("input", () => {
-    const availableWords = getStudyWords();
+    const availableWords = getAvailableWordsForMode(pendingMode);
     const count = Number(questionCountInput.value);
     if (count > availableWords.length && count !== 810 && count !== 114514) {
         questionCountHint2.hidden = false;
@@ -384,23 +456,17 @@ questionCountInput.addEventListener("input", () => {
 });
 
 startQuizButton.addEventListener("click", () => {
-    const availableWords = getStudyWords();
+    const availableWords = getAvailableWordsForMode(pendingMode);
     const count = Number(questionCountInput.value);
-    if (
-        !Number.isInteger(count) ||
-        count < 1 ||
-        count > availableWords.length
-    ) {
-        questionCountHint.textContent =
-            `1〜${availableWords.length}の整数を入力してください。`;
+    if (!Number.isInteger(count) || count < 1 || count > availableWords.length) {
+        questionCountHint.textContent = `1〜${availableWords.length}の整数を入力してください。`;
         return;
     }
-
     if (pendingMode === null) return;
-
+    const selectedMode = pendingMode;
     quizSetup.hidden = true;
-    startQuiz(pendingMode, count);
     pendingMode = null;
+    startQuiz(selectedMode, count);
 });
 
 wordSetSelect.addEventListener("change", async () => {
@@ -432,26 +498,34 @@ starOnlyToggle.addEventListener("change", () => {
 
 function showQuestion() {
     hideSpellingAlternatives();
+    hideSpellingHint();
+    verbFormQuiz.hidden = true;
+    checkVerbFormsButton.hidden = false;
+    verbFormInputs.replaceChildren();
     if (currentIndex >= sessionWords.length) {
         finishQuiz();
         return;
     }
-
     const word = sessionWords[currentIndex];
     currentQuizWord = word;
     toggleStarButton.hidden = false;
     renderStarButton(toggleStarButton, word);
-    const settings = modeSettings[currentMode];
-
     answered = false;
     questionNumber.textContent = `${currentIndex + 1} / ${sessionWords.length} 問目`;
-    questionText.textContent = word[settings.questionKey];
     feedback.textContent = "";
     feedback.className = "feedback";
     nextButton.hidden = true;
     nextButton.textContent = "次の問題";
     choices.replaceChildren();
-
+    if (currentMode === "verb-forms") {
+        questionText.textContent = word.japanese;
+        choices.hidden = true;
+        spellingForm.hidden = true;
+        showVerbFormQuestion(word);
+        return;
+    }
+    const settings = modeSettings[currentMode];
+    questionText.textContent = word[settings.questionKey];
     if (currentMode === "spelling") {
         choices.hidden = true;
         spellingForm.hidden = false;
@@ -463,10 +537,82 @@ function showQuestion() {
     } else {
         spellingForm.hidden = true;
         choices.hidden = false;
-        hideSpellingHint();
         createChoices(word, settings);
     }
 }
+
+function showVerbFormQuestion(word) {
+    verbFormQuiz.hidden = false;
+    const missingKeys = shuffle(VERB_FORM_KEYS).slice(0, Math.random() < 0.5 ? 1 : 2);
+    VERB_FORM_KEYS.forEach(key => {
+        const cell = document.createElement("div");
+        cell.className = "verb-form-cell";
+        const label = document.createElement("span");
+        label.className = "verb-form-label";
+        label.textContent = VERB_FORM_LABELS[key];
+        cell.appendChild(label);
+        if (missingKeys.includes(key)) {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "verb-form-input";
+            input.dataset.verbKey = key;
+            input.placeholder = "入力";
+            input.autocomplete = "off";
+            input.setAttribute("autocorrect", "off");
+            input.setAttribute("autocapitalize", "none");
+            input.spellcheck = false;
+            input.lang = "en";
+            input.inputMode = "text";
+            cell.appendChild(input);
+        } else {
+            const value = document.createElement("strong");
+            value.className = "verb-form-value";
+            value.textContent = word.verbForms[key];
+            cell.appendChild(value);
+        }
+        verbFormInputs.appendChild(cell);
+    });
+    verbFormInputs.querySelector("input")?.focus();
+}
+
+function checkVerbForms() {
+    if (answered) return;
+    const inputs = [...verbFormInputs.querySelectorAll(".verb-form-input")];
+    if (inputs.some(input => !input.value.trim())) {
+        feedback.textContent = "空欄をすべて入力してください。";
+        feedback.className = "feedback feedback-wrong";
+        return;
+    }
+    const word = sessionWords[currentIndex];
+    let correctCount = 0;
+    const correctAnswers = [];
+    inputs.forEach(input => {
+        const key = input.dataset.verbKey;
+        const correctAnswer = word.verbForms[key];
+        const isCorrect = normalizeAnswer(input.value) === normalizeAnswer(correctAnswer);
+        input.disabled = true;
+        if (isCorrect) {
+            correctCount++;
+            input.classList.add("is-correct");
+        } else {
+            input.classList.add("is-wrong");
+            correctAnswers.push(`${VERB_FORM_LABELS[key]}：${correctAnswer}`);
+        }
+    });
+    answered = true;
+    if (correctCount === inputs.length) {
+        score++;
+        feedback.textContent = "正解！";
+        feedback.className = "feedback feedback-correct";
+    } else {
+        feedback.textContent = `${correctCount} / ${inputs.length} 個正解。正解は ${correctAnswers.join("、")} です。`;
+        feedback.className = "feedback feedback-wrong";
+    }
+    checkVerbFormsButton.hidden = true;
+    nextButton.hidden = false;
+}
+
+checkVerbFormsButton.addEventListener("click", checkVerbForms);
 
 function createChoices(targetWord, settings) {
     const answerKey = settings.answerKey;
@@ -596,8 +742,10 @@ nextButton.addEventListener("click", () => {
 function finishQuiz() {
     finished = true;
     hideSpellingHint();
+    hideSpellingAlternatives();
     choices.hidden = true;
     spellingForm.hidden = true;
+    verbFormQuiz.hidden = true;
     questionNumber.textContent = "学習終了";
     questionText.textContent = `${sessionWords.length}問中 ${score}問正解！`;
     feedback.textContent = `正答率：${Math.round(score / sessionWords.length * 100)}%`;
@@ -629,23 +777,33 @@ function showFlashcard() {
     flashCardText.textContent = word.english;
     flashCardHint.textContent = "タップして日本語を表示";
     flashCard.setAttribute("aria-pressed", "false");
+    flashCardDetails.replaceChildren();
+    flashCardDetails.hidden = true;
     flashProgress.textContent = `${flashIndex + 1} / ${flashWords.length} 枚目`;
 }
 
 flashCard.addEventListener("click", () => {
     const word = flashWords[flashIndex];
     flashRevealed = !flashRevealed;
-
     if (flashRevealed) {
         flashCardLabel.textContent = "日本語";
         flashCardText.textContent = word.japanese;
         flashCardHint.textContent = "タップして英語に戻す";
+        const details = createStudyDetailsContent(word);
+        flashCardDetails.replaceChildren();
+        if (details) {
+            flashCardDetails.appendChild(details);
+            flashCardDetails.hidden = false;
+        } else {
+            flashCardDetails.hidden = true;
+        }
     } else {
         flashCardLabel.textContent = "英語";
         flashCardText.textContent = word.english;
         flashCardHint.textContent = "タップして日本語を表示";
+        flashCardDetails.replaceChildren();
+        flashCardDetails.hidden = true;
     }
-
     flashCard.setAttribute("aria-pressed", String(flashRevealed));
 });
 
