@@ -150,7 +150,12 @@
     {"id":148,"english":"live on","japanese":"生き続ける","choices":{"english":["live on","nod","tie","float"],"japanese":["生き続ける","うなずく、うなずき","（ロープなどを）結ぶ","浮かぶ"]},"spellingAnswers":["survive"]},
     {"id":149,"english":"funeral","japanese":"葬式","choices":{"english":["funeral","temple","radiation","parrot"],"japanese":["葬式","寺","放射能","オウム"]}},
     {"id":150,"english":"monument","japanese":"記念碑","choices":{"english":["monument","thread","excitement","pillow"],"japanese":["記念碑","糸","興奮","枕"]}},
-    {"id":151,"english":"throughout","japanese":"〜の至る所に、〜の間ずっと","choices":{"english":["throughout","hardly","even worse","every now and then"],"japanese":["〜の至る所に、〜の間ずっと","ほとんど〜ない（弱い否定）","さらに悪いことに","時々"]}},
+    {"id":151,"english":"throughout","japanese":"〜の至る所に、〜の間ずっと","choices":{"english":["throughout","hardly","even worse","every now and then"],"japanese":["〜の至る所に、〜の間ずっと","ほとんど〜ない（弱い否定）","さらに悪いことに","時々"]},"examples": [
+      {
+        "english": "This festival is celebrated throughout the country.",
+        "japanese": "この祭りは全国各地で祝われます。"
+      }
+    ]},
     {"id":152,"english":"come true","japanese":"夢が実現する","choices":{"english":["come true","suggest","live on","tie"],"japanese":["夢が実現する","提案する","生き続ける","（ロープなどを）結ぶ"]},"spellingAnswers":["be realized"]},
     {"id":153,"english":"granite mountain","japanese":"花崗岩の山","choices":{"english":["granite mountain","pigeon","boycott","breeze"],"japanese":["花崗岩の山","ハト","ボイコット、不買運動","そよ風"]}},
     {"id":154,"english":"outstretched hands","japanese":"差し伸べられた両手","choices":{"english":["outstretched hands","disease","shore","track"],"japanese":["差し伸べられた両手","病気","岸","跡、筋道"]}},
