@@ -143,6 +143,7 @@ function updateWordCount() {
 
 function openWordList() {
     wordSetControls.hidden = true;
+    openWordListButton.hidden = true;
     document.getElementById("modeButtons").hidden = true;
     quizSetup.hidden = true;
 
@@ -164,6 +165,7 @@ function openWordList() {
 function closeWordList() {
     wordListPanel.hidden = true;
     wordSetControls.hidden = false;
+    openWordListButton.hidden = false;
     document.getElementById("modeButtons").hidden = false;
 
     renderWordList();
