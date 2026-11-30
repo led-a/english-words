@@ -681,7 +681,8 @@ button:focus-visible {
 
 @media (max-width: 480px) {
     .word-list-star {
-        max-width: 160px;
+        max-width: 150px;
+        min-height: 31px;
         font-size: 14px;
     }
 }
