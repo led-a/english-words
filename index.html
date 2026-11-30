@@ -13,6 +13,7 @@
             <div class="section-heading">
                 <p id="wordCount" hidden>単語・熟語を読み込み中...</p>
             </div>
+
             <div id="wordSetControls" class="study-options">
                 <label class="setting-field" for="wordSetSelect">
                     単語・熟語セット
@@ -21,96 +22,133 @@
                         <option value="words2">単語・熟語セット2(🐝)</option>
                     </select>
                 </label>
+
                 <label class="star-only-option">
                     <input type="checkbox" id="starOnlyToggle">
-                     スター🤩をつけた問題だけ出題
+                    スター🤩をつけた問題だけ出題
                 </label>
             </div>
+
             <button id="openWordListButton" class="primary-button">
-                    📖👀 このセットの単語一覧を見る
-                </button>
-                <section id="wordListPanel" class="word-list-panel" hidden>
-                    <div class="word-list-header">
-                        <h2>単語一覧</h2>
-                        <button id="closeWordListButton" class="back-button">
-                            ← 戻る
-                        </button>
-                    </div>
-                    <p id="wordListCount" class="word-list-count"></p>
-                    <input
-                        type="search"
-                        id="wordSearchInput"
-                        class="word-search-input"
-                        placeholder="英単語・日本語訳を検索"
+                📖👀 このセットの単語一覧を見る
+            </button>
+
+            <section id="wordListPanel" class="word-list-panel" hidden>
+                <div class="word-list-header">
+                    <h2>単語一覧</h2>
+                    <button id="closeWordListButton" class="back-button">
+                        ← 戻る
+                    </button>
+                </div>
+
+                <p id="wordListCount" class="word-list-count"></p>
+
+                <input
+                    type="search"
+                    id="wordSearchInput"
+                    class="word-search-input"
+                    placeholder="英単語・日本語訳を検索"
+                >
+
+                <div class="word-list-filters">
+                    <button
+                        type="button"
+                        class="word-filter-button is-active"
+                        data-word-filter="all"
                     >
-                    <div class="word-list-filters">
-                        <button
-                            type="button"
-                            class="word-filter-button is-active"
-                            data-word-filter="all"
-                        >
-                            すべて
-                        </button>
-                        <button
-                            type="button"
-                            class="word-filter-button"
-                            data-word-filter="starred"
-                        >
-                            ★ スター付き
-                        </button>
-                    </div>
-                    <div id="wordListItems" class="word-list-items"></div>
-                </section>
+                        すべて
+                    </button>
+
+                    <button
+                        type="button"
+                        class="word-filter-button"
+                        data-word-filter="starred"
+                    >
+                        ★ スター付き
+                    </button>
+                </div>
+
+                <div id="wordListItems" class="word-list-items"></div>
+            </section>
+
             <div id="modeButtons" class="mode-grid">
                 <button class="mode-button" data-mode="ja-en">
                     <span class="mode-number">01</span>
                     <span class="mode-name">日本語 → 英語</span>
                     <span class="mode-description">4択問題</span>
                 </button>
+
                 <button class="mode-button" data-mode="en-ja">
                     <span class="mode-number">02</span>
                     <span class="mode-name">英語 → 日本語</span>
                     <span class="mode-description">4択問題</span>
                 </button>
+
                 <button class="mode-button" data-mode="spelling">
                     <span class="mode-number">03</span>
                     <span class="mode-name">スペル入力</span>
                     <span class="mode-description">日本語から英語を入力</span>
                 </button>
+
                 <button class="mode-button" data-mode="flashcard">
                     <span class="mode-number">04</span>
                     <span class="mode-name">単語・熟語カード</span>
-                    <span class="mode-description">カードをめくって覚え🤩</span>
+                    <span class="mode-description">カードをめくって覚えよう</span>
+                </button>
+
+                <button class="mode-button" data-mode="verb-forms">
+                    <span class="mode-number">05</span>
+                    <span class="mode-name">動詞の変化</span>
+                    <span class="mode-description">原形・過去形・過去分詞を入力</span>
                 </button>
             </div>
+
             <div id="quizSetup" class="quiz-setup" hidden>
                 <h3 id="quizSetupTitle">出題設定</h3>
+
                 <label for="questionCountInput">問題数</label>
+
                 <input
                     type="number"
                     id="questionCountInput"
                     min="1"
                     value="10"
                 >
+
                 <p id="questionCountHint"></p>
                 <p id="questionCountHint2" hidden></p>
+
                 <button id="startQuizButton" class="primary-button">
                     この問題数で開始
                 </button>
             </div>
-            <p id="loadStatus" class="status-message" role="status">すべての単語・熟語を出題します</p>
+
+            <p id="loadStatus" class="status-message" role="status">
+                すべての単語・熟語を出題します
+            </p>
         </section>
 
         <section id="quizScreen" class="screen" hidden>
-            <button id="backToMenu" class="back-button">← メニューに戻る</button>
+            <button id="backToMenu" class="back-button">
+                ← メニューに戻る
+            </button>
+
             <div class="quiz-container">
                 <h2 id="modeTitle" class="quiz-title"></h2>
+
                 <p id="questionNumber" class="question-progress"></p>
+
                 <div class="question-card">
                     <p class="question-label">QUESTION</p>
                     <h3 id="questionText"></h3>
-                    <div id="spellingHint" class="spelling-hint" hidden></div>
+
+                    <div
+                        id="spellingHint"
+                        class="spelling-hint"
+                        hidden
+                    ></div>
                 </div>
+
                 <button
                     id="toggleStarButton"
                     class="star-button"
@@ -119,32 +157,108 @@
                 >
                     ☆ スターをつける
                 </button>
+
                 <div id="choices" class="choices-grid"></div>
+
                 <form id="spellingForm" class="spelling-form" hidden>
-                    <label for="spellingInput">英語を入力してください</label>
-                    <input type="text" id="spellingInput" autocomplete="off" autocapitalize="off" autocapitalize="none" spellcheck="false" lang="en" inputmode="text" placeholder="英語を入力" required>
-                        <div id="spellingAlternatives"
-                             class="spelling-alternatives"
-                             hidden
-                             aria-live="polite">
-                        </div>
-                    <button type="submit" class="primary-button">回答する</button>
+                    <label for="spellingInput">
+                        英語を入力してください
+                    </label>
+
+                    <input
+                        type="text"
+                        id="spellingInput"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        lang="en"
+                        inputmode="url"
+                        placeholder="英語を入力"
+                        required
+                    >
+
+                    <div
+                        id="spellingAlternatives"
+                        class="spelling-alternatives"
+                        hidden
+                        aria-live="polite"
+                    ></div>
+
+                    <button type="submit" class="primary-button">
+                        回答する
+                    </button>
                 </form>
-                <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
-                <button id="nextButton" class="primary-button next-button" hidden>次の問題</button>
+
+                <div id="verbFormQuiz" class="verb-form-quiz" hidden>
+                    <p class="verb-form-instruction">
+                        空欄に正しい形を入力してください。
+                    </p>
+
+                    <div
+                        id="verbFormInputs"
+                        class="verb-form-grid"
+                    ></div>
+
+                    <button
+                        id="checkVerbFormsButton"
+                        class="primary-button"
+                        type="button"
+                    >
+                        回答する
+                    </button>
+                </div>
+
+                <p
+                    id="feedback"
+                    class="feedback"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <button
+                    id="nextButton"
+                    class="primary-button next-button"
+                    hidden
+                >
+                    次の問題
+                </button>
             </div>
         </section>
 
         <section id="flashScreen" class="screen" hidden>
-            <button id="flashBackToMenu" class="back-button">← メニューに戻る</button>
+            <button id="flashBackToMenu" class="back-button">
+                ← メニューに戻る
+            </button>
+
             <div class="flash-container">
                 <h2>単語帳</h2>
+
                 <p id="flashProgress" class="question-progress"></p>
-                <button id="flashCard" class="flash-card" type="button" aria-pressed="false">
-                    <span id="flashCardLabel" class="flash-label">英語</span>
+
+                <button
+                    id="flashCard"
+                    class="flash-card"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    <span id="flashCardLabel" class="flash-label">
+                        英語
+                    </span>
+
                     <strong id="flashCardText" class="flash-word"></strong>
-                    <span id="flashCardHint" class="flash-hint">タップして日本語を表示</span>
+
+                    <span id="flashCardHint" class="flash-hint">
+                        タップして日本語を表示
+                    </span>
                 </button>
+
+                <div
+                    id="flashCardDetails"
+                    class="flash-card-details"
+                    hidden
+                ></div>
+
                 <button
                     id="flashStarButton"
                     class="star-button"
@@ -153,10 +267,15 @@
                 >
                     ☆ スターをつける
                 </button>
-                <button id="flashNext" class="primary-button">次のカード</button>
+
+                <button id="flashNext" class="primary-button">
+                    次のカード
+                </button>
             </div>
         </section>
+
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>
