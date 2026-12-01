@@ -398,7 +398,7 @@ document.querySelectorAll("[data-mode]").forEach(button => {
         const availableWords = getAvailableWordsForMode(mode);
         if (!availableWords.length) {
             loadStatus.textContent = mode === "verb-forms"
-                ? "活用形が3つとも入力された単語がありません。JSONに登録してください。"
+                ? "活用形が3つとも入力された単語がありません。"
                 : "スター🤩をつけた問題がありません。";
             return;
         }
